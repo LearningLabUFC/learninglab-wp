@@ -125,7 +125,7 @@
 
 
 /* ─── Seções de Cursos (Página Nossos Cursos) ───────────────────────────── */
-.container-nossos-cursos section,
+.container-nossos-cursos > section,
 .cursos-em-andamento,
 .cursos-futuros,
 .cursos-passados {
@@ -133,16 +133,15 @@
   text-align: left;
 }
 
-.container-nossos-cursos section:last-child,
+.container-nossos-cursos > section:last-child,
 .cursos-passados:last-of-type {
   margin-bottom: 0;
 }
 
 /* Títulos de cada seção para separar com elegância e ritmo */
-.container-nossos-cursos h2,
-.cursos-em-andamento h2,
-.cursos-futuros h2,
-.cursos-passados h2 {
+.cursos-em-andamento > h2,
+.cursos-futuros > h2,
+.cursos-passados > h2 {
   font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1.85rem;
   font-weight: 700;
@@ -155,7 +154,7 @@
   text-align: left;
 }
 
-.container-nossos-cursos .cursos-passados p {
+.container-nossos-cursos .cursos-passados > p {
   color: var(--ll-text-faint, #777);
   font-style: italic;
   margin: 1.5rem 0;

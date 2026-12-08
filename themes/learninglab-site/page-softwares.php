@@ -65,9 +65,9 @@
         </div>
     <?php endif; ?>
 
-    <div class="cards-grid" id="softwares-grid">
-        <?php
-        if ( $query->have_posts() ) :
+    <?php if ( $query->have_posts() ) : ?>
+        <div class="cards-grid" id="softwares-grid">
+            <?php
             while ( $query->have_posts() ) : $query->the_post();
 
                 $tipos = get_the_terms( get_the_ID(), 'tipo_software' );
@@ -88,15 +88,24 @@
                 ) );
 
             endwhile;
-            wp_reset_postdata();
-        else : ?>
-            <p>Nenhum software encontrado no momento.</p>
-        <?php endif; ?>
-    </div>
-
-    <p class="softwares-empty" role="status" hidden>
-        <?php esc_html_e( 'Nenhum software encontrado nesta categoria.', 'site-learninglab' ); ?>
-    </p>
+            ?>
+        </div>
+        <p class="softwares-empty" role="status" hidden>
+            <?php esc_html_e( 'Nenhum software encontrado nesta categoria.', 'site-learninglab' ); ?>
+        </p>
+        <?php
+        wp_reset_postdata();
+    else :
+        get_template_part(
+            'template-parts/content',
+            'empty',
+            array(
+                'title'   => 'Nenhum software encontrado',
+                'message' => 'Não há softwares disponíveis no momento.',
+            )
+        );
+    endif;
+    ?>
 
 </div>
 

@@ -54,14 +54,17 @@ get_header();
             'next_text' => __('Próximo &raquo;', 'textdomain'),
         ));
     else :
+        $posts_page_id  = (int) get_option( 'page_for_posts' );
+        $posts_page_url = $posts_page_id ? get_permalink( $posts_page_id ) : home_url( '/' );
+
         get_template_part(
             'template-parts/content',
             'empty',
             array(
                 'title'    => 'Nenhum resultado encontrado',
                 'message'  => 'Tente fazer outra busca ou confira nossos posts mais recentes.',
-                'cta_text' => 'Ver posts recentes',
-                'cta_url'  => get_permalink( get_option( 'page_for_posts' ) ),
+                'cta_text' => $posts_page_id ? 'Ver posts recentes' : 'Voltar para o início',
+                'cta_url'  => is_string( $posts_page_url ) ? $posts_page_url : '',
             )
         );
     endif;

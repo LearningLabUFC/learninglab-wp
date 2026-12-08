@@ -23,9 +23,16 @@ function add_custom_og_tags() {
         );
     }
 
+    $default_description = 'Laboratório de Ensino, Pesquisa, Extensão e Desenvolvimento de Tecnologias Alinhadas à Gestão do Conhecimento e Inovação em Processos de Software.';
+
     // Valores padrão para páginas sem conteúdo singular.
     $title       = get_bloginfo( 'name' );
-    $description = get_bloginfo( 'description' );
+    $description = trim( (string) get_bloginfo( 'description' ) );
+
+    if ( '' === $description ) {
+        $description = $default_description;
+    }
+
     $image       = $default_image;
     $url         = home_url( '/' );
     $type        = 'website';
@@ -34,12 +41,11 @@ function add_custom_og_tags() {
 
     // Página inicial e página do blog.
     if ( is_front_page() || is_home() ) {
-        $title = 'LearningLab - Projeto de extensão da UFC Campus Russas';
-
-        $description = 'Laboratório de Ensino, Pesquisa, Extensão e Desenvolvimento de Tecnologias Alinhadas à Gestão do Conhecimento e Inovação em Processos de Software.';
+        $title       = 'LearningLab - Projeto de extensão da UFC Campus Russas';
+        $description = $default_description;
 
         if ( is_home() && ! is_front_page() ) {
-            $posts_page_id = (int) get_option( 'page_for_posts' );
+            $posts_page_id  = (int) get_option( 'page_for_posts' );
             $posts_page_url = $posts_page_id ? get_permalink( $posts_page_id ) : '';
 
             if ( $posts_page_url ) {
@@ -53,29 +59,36 @@ function add_custom_og_tags() {
     } elseif ( is_singular() && $post_id ) {
         $title = get_the_title( $post_id );
 
-        $description = get_the_excerpt( $post_id );
-
-        // Fallback caso o resumo esteja vazio.
-        if ( '' === trim( $description ) ) {
-            $content = get_post_field( 'post_content', $post_id );
-            $content = strip_shortcodes( $content );
-
-            $description = wp_trim_words(
-                wp_strip_all_tags( $content ),
-                30,
-                '...'
-            );
+        if ( post_password_required( $post_id ) ) {
+            $description = trim( (string) get_bloginfo( 'description' ) );
         } else {
-            $description = wp_trim_words(
-                wp_strip_all_tags( $description ),
-                30,
-                '...'
-            );
+            $raw_excerpt = trim( (string) get_post_field( 'post_excerpt', $post_id ) );
+
+            if ( '' !== $raw_excerpt ) {
+                $description = wp_trim_words(
+                    wp_strip_all_tags( $raw_excerpt ),
+                    30,
+                    '...'
+                );
+            } else {
+                $content = (string) get_post_field( 'post_content', $post_id );
+                $content = strip_shortcodes( $content );
+
+                $description = wp_trim_words(
+                    wp_strip_all_tags( $content ),
+                    30,
+                    '...'
+                );
+            }
         }
 
-        // Fallback final para a descrição do site.
+        // Fallback final para a descrição do site ou descrição padrão do laboratório.
         if ( '' === trim( $description ) ) {
-            $description = get_bloginfo( 'description' );
+            $description = trim( (string) get_bloginfo( 'description' ) );
+        }
+
+        if ( '' === trim( $description ) ) {
+            $description = $default_description;
         }
 
         // Imagem destacada ou imagem padrão.
@@ -98,14 +111,22 @@ function add_custom_og_tags() {
     }
 
     // Limpeza final dos textos.
-    $title       = wp_strip_all_tags( $title );
-    $description = wp_strip_all_tags( $description );
+    $title       = trim( wp_strip_all_tags( (string) $title ) );
+    $description = trim( wp_strip_all_tags( (string) $description ) );
+    $image       = esc_url( $image );
 
     // Open Graph: página inicial e páginas individuais.
     if ( $output_open_graph ) {
         echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
-        echo '<meta property="og:description" content="' . esc_attr( $description ) . '" />' . "\n";
-        echo '<meta property="og:image" content="' . esc_url( $image ) . '" />' . "\n";
+
+        if ( '' !== $description ) {
+            echo '<meta property="og:description" content="' . esc_attr( $description ) . '" />' . "\n";
+        }
+
+        if ( '' !== $image ) {
+            echo '<meta property="og:image" content="' . $image . '" />' . "\n";
+        }
+
         echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";
         echo '<meta property="og:type" content="' . esc_attr( $type ) . '" />' . "\n";
     }
@@ -113,8 +134,14 @@ function add_custom_og_tags() {
     // Twitter Cards: mantém as tags disponíveis em todas as páginas.
     echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
     echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
-    echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '" />' . "\n";
-    echo '<meta name="twitter:image" content="' . esc_url( $image ) . '" />' . "\n";
+
+    if ( '' !== $description ) {
+        echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '" />' . "\n";
+    }
+
+    if ( '' !== $image ) {
+        echo '<meta name="twitter:image" content="' . $image . '" />' . "\n";
+    }
 }
 
 add_action( 'wp_head', 'add_custom_og_tags' );

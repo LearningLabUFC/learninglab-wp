@@ -28,7 +28,7 @@ $empty_args = wp_parse_args(
 $title    = $empty_args['title'];
 $message  = $empty_args['message'];
 $cta_text = $empty_args['cta_text'];
-$cta_url  = esc_url( $empty_args['cta_url'] );
+$cta_url  = is_string( $empty_args['cta_url'] ) ? esc_url( $empty_args['cta_url'] ) : '';
 
 $show_cta = ! empty( $cta_text ) && ! empty( $cta_url );
 ?>

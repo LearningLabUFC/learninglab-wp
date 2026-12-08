@@ -26,25 +26,26 @@ if ( $has_thumbnail ) {
     );
 
     if ( '' === $thumbnail_alt ) {
-        $thumbnail_alt = get_the_title();
+        $thumbnail_alt = wp_strip_all_tags( get_the_title() );
     }
 }
 ?>
 
 <article class="card">
     <a href="<?php the_permalink(); ?>" class="card-link">
-      <div class="card-thumb<?php echo $has_thumbnail ? '' : ' card-thumb--placeholder'; ?>">
-          <?php if ( $has_thumbnail ) : ?>
-              <?php the_post_thumbnail( 'medium_large', array( 'alt' => $thumbnail_alt ) ); ?>
-          <?php else : ?>
-              <img
-                  src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-colorida.png' ); ?>"
-                  alt="Logotipo do LearningLab"
-                  loading="lazy"
-                  decoding="async"
-              >
-          <?php endif; ?>
-      </div>
+        <div class="card-thumb<?php echo $has_thumbnail ? '' : ' card-thumb--placeholder'; ?>">
+            <?php if ( $has_thumbnail ) : ?>
+                <?php the_post_thumbnail( 'medium_large', array( 'alt' => $thumbnail_alt ) ); ?>
+            <?php else : ?>
+                <img
+                    src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-colorida.png' ); ?>"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                >
+            <?php endif; ?>
+        </div>
         <div class="card-body">
             <h3><?php the_title(); ?></h3>
             <p><?php echo wp_trim_words(get_the_excerpt(), 20, '...'); ?></p>

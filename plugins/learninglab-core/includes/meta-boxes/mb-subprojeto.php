@@ -50,6 +50,7 @@ function render_meta_box_subprojeto( $post ) {
     $link      = get_post_meta( $post->ID, '_subprojeto_link', true );
     $instagram = get_post_meta( $post->ID, '_subprojeto_instagram', true );
     $github    = get_post_meta( $post->ID, '_subprojeto_github', true );
+    $email     = get_post_meta( $post->ID, '_subprojeto_email', true );
 
     $lideres   = get_post_meta( $post->ID, '_subprojeto_lideres', true );
     if ( ! is_array( $lideres ) ) {
@@ -199,6 +200,19 @@ function render_meta_box_subprojeto( $post ) {
             value="<?php echo esc_attr( $github ); ?>"
             placeholder="https://github.com/..."
             style="width: 100%;"
+        >
+    </div>
+
+    <!-- E-mail de contato (opcional) -->
+    <div class="subprojeto-mb-field">
+        <label for="subprojeto_email"><strong>E-mail de contato (opcional):</strong></label><br>
+        <input
+            type="email"
+            id="subprojeto_email"
+            name="subprojeto_email"
+            value="<?php echo esc_attr( $email ); ?>"
+            placeholder="contato@exemplo.com"
+            style="width: 100%; max-width: 500px;"
         >
     </div>
 
@@ -442,6 +456,16 @@ function salvar_meta_subprojeto( $post_id ) {
             update_post_meta( $post_id, '_subprojeto_github', $github );
         } else {
             delete_post_meta( $post_id, '_subprojeto_github' );
+        }
+    }
+
+    // E-mail de contato
+    if ( isset( $_POST['subprojeto_email'] ) ) {
+        $email = sanitize_email( wp_unslash( $_POST['subprojeto_email'] ) );
+        if ( $email && is_email( $email ) ) {
+            update_post_meta( $post_id, '_subprojeto_email', $email );
+        } else {
+            delete_post_meta( $post_id, '_subprojeto_email' );
         }
     }
 

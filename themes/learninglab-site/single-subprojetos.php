@@ -9,6 +9,7 @@
         $link      = get_post_meta( $subprojeto_id, '_subprojeto_link', true );
         $instagram = get_post_meta( $subprojeto_id, '_subprojeto_instagram', true );
         $github    = get_post_meta( $subprojeto_id, '_subprojeto_github', true );
+        $email     = get_post_meta( $subprojeto_id, '_subprojeto_email', true );
         $lideres   = get_post_meta( $subprojeto_id, '_subprojeto_lideres', true );
         $membros   = get_post_meta( $subprojeto_id, '_subprojeto_membros', true );
 
@@ -20,7 +21,7 @@
 
         $status_info = isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : null;
 
-        $tem_acoes   = ! empty( $link ) || ! empty( $instagram ) || ! empty( $github );
+        $tem_acoes   = ! empty( $link ) || ! empty( $instagram ) || ! empty( $github ) || ! empty( $email );
         $tem_sidebar = has_post_thumbnail() || ! empty( $periodo ) || ! empty( $status_info ) || $tem_acoes;
     ?>
 
@@ -102,6 +103,17 @@
                                         >
                                             <i class="fa-brands fa-github" aria-hidden="true"></i>
                                             Repositório
+                                        </a>
+                                    <?php endif; ?>
+
+                                    <?php if ( $email ) : ?>
+                                        <a
+                                            href="<?php echo esc_url( 'mailto:' . $email ); ?>"
+                                            class="btn-subprojeto btn-email"
+                                            title="<?php echo esc_attr( $email ); ?>"
+                                        >
+                                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                            E-mail
                                         </a>
                                     <?php endif; ?>
                                 </div>

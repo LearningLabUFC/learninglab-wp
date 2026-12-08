@@ -285,6 +285,18 @@
     color: #ffffff;
 }
 
+/* Botão E-mail */
+.btn-subprojeto.btn-email {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-subprojeto.btn-email:hover,
+.btn-subprojeto.btn-email:focus-visible {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
 /* ─── Seções de Membros (Liderança e Demais Membros) ──────── */
 .subprojeto-main .subprojeto-secao {
     margin-top: 3rem;

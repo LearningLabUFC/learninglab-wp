@@ -22,7 +22,6 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
     var botoes = Array.prototype.slice.call(barra.querySelectorAll('[data-filtro]'));
     var vazio = document.querySelector('.softwares-empty');
-    var filtroAtual = '*';
 
     function tiposDoCard(card) {
         return (card.getAttribute('data-tipos') || '')
@@ -31,8 +30,6 @@
     }
 
     function aplicarFiltro(slug) {
-        filtroAtual = slug;
-
         var visiveis = 0;
 
         cards.forEach(function (card) {

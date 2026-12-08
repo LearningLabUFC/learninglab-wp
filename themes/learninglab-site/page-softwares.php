@@ -66,7 +66,7 @@
     <?php endif; ?>
 
     <?php if ( $query->have_posts() ) : ?>
-        <div class="cards-grid" id="softwares-grid">
+        <div class="cards-grid" id="softwares-grid" role="tabpanel">
             <?php
             while ( $query->have_posts() ) : $query->the_post();
 
